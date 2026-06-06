@@ -9,7 +9,9 @@ import os
 # Make the backend package importable from this api/ function
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backend"))
 
+# pyrefly: ignore [missing-import]
 from main import app  # noqa: E402 — import must come after sys.path manipulation
+# pyrefly: ignore [missing-import]
 from mangum import Mangum  # noqa: E402
 
 handler = Mangum(app, lifespan="off")
