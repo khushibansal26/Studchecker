@@ -3,7 +3,7 @@ backend/venv/
 backend/__pycache__/
 backend/**/__pycache__/
 backend/*.db
-
+backend/.env
 # Serverless API
 api/__pycache__/
 
@@ -17,3 +17,5 @@ frontend/dist/
 # General
 .DS_Store
 *.pyc
+
+.vercel

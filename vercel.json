@@ -19,11 +19,15 @@
       "dest": "/api/index.py"
     },
     {
+      "src": "/(assets/.*|vite.svg|favicon.ico)",
+      "dest": "/frontend/$1"
+    },
+    {
       "handle": "filesystem"
     },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "dest": "/frontend/index.html"
     }
   ]
 }
