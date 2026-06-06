@@ -878,3 +878,223 @@ body {
   background-clip: text;
   line-height: 1;
 }
+
+/* ============================================================
+   Study Focus & Pomodoro Timer Styles
+   ============================================================ */
+.timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.timer-circle-wrapper {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin-bottom: 24px;
+}
+
+.timer-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.timer-svg-bg {
+  stroke: var(--border-light);
+  stroke-width: 8;
+  fill: none;
+}
+
+.timer-svg-progress {
+  stroke: var(--primary);
+  stroke-width: 8;
+  stroke-linecap: round;
+  fill: none;
+  transition: stroke-dashoffset 0.35s;
+}
+
+.timer-svg-progress.break-mode {
+  stroke: var(--accent);
+}
+
+.timer-text-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-time {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.sound-toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition);
+  margin-top: 8px;
+}
+.sound-toggle-btn:hover {
+  color: var(--primary);
+}
+
+/* Ambient sound selector */
+.ambient-selector {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ambient-btn {
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.ambient-btn:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+.ambient-btn.active {
+  background: var(--primary-lighter);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Focus star rating */
+.rating-stars {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 16px 0 24px;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #D1D5DB;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.star-btn:hover {
+  transform: scale(1.2);
+}
+.star-btn.active {
+  color: #FBBF24;
+}
+
+/* ============================================================
+   Guided Breathing Exercise Animation & Modal
+   ============================================================ */
+.breathing-modal-card {
+  max-width: 480px;
+  padding: 40px 32px;
+}
+
+.breathing-visual-container {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px 0;
+  position: relative;
+}
+
+.breathing-ring-outer {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 2px dashed var(--primary-light);
+  opacity: 0.3;
+}
+
+.breathing-circle-bubble {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 2;
+}
+
+/* Dynamic scale states for box breathing */
+.breathing-circle-bubble.inhale {
+  transform: scale(1.8);
+  box-shadow: 0 0 60px rgba(124, 58, 237, 0.45);
+}
+
+.breathing-circle-bubble.hold-in {
+  transform: scale(1.8);
+  box-shadow: 0 0 60px rgba(14, 165, 233, 0.45);
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+.breathing-circle-bubble.exhale {
+  transform: scale(1.0);
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.25);
+}
+
+.breathing-circle-bubble.hold-out {
+  transform: scale(1.0);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.breathing-instruction-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  transition: opacity 0.3s;
+}
+
+.breathing-countdown {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-top: 12px;
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 5px rgba(14, 165, 233, 0.3)); }
+  50% { filter: drop-shadow(0 0 15px rgba(14, 165, 233, 0.6)); }
+}

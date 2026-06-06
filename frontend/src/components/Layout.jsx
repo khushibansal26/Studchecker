@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Brain, Smile, BookOpen, LayoutDashboard, Menu, X } from 'lucide-react'
+import { Brain, Smile, BookOpen, LayoutDashboard, Menu, X, Timer } from 'lucide-react'
 import AISupport from './AISupport'
 
 const NAV_ITEMS = [
   { path: '/mood', label: 'Mood Check-in', icon: Smile },
   { path: '/journal', label: 'Journal', icon: BookOpen },
+  { path: '/focus', label: 'Study Timer', icon: Timer },
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
 ]
 

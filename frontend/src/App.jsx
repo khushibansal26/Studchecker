@@ -5,6 +5,7 @@ import Onboarding from './pages/Onboarding'
 import MoodCheckin from './pages/MoodCheckin'
 import Journal from './pages/Journal'
 import Dashboard from './pages/Dashboard'
+import Focus from './pages/Focus'
 
 export default function App() {
   const { isOnboarded, user, sessionId, saveUser } = useSession()
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/" element={<Navigate to="/mood" replace />} />
           <Route path="/mood" element={<MoodCheckin user={user} />} />
           <Route path="/journal" element={<Journal user={user} />} />
+          <Route path="/focus" element={<Focus user={user} />} />
           <Route path="/dashboard" element={<Dashboard user={user} />} />
         </Routes>
       </Layout>
