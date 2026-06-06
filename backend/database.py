@@ -2,7 +2,12 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase, Session
 from typing import Generator
 
-DATABASE_URL = "sqlite:///./mindmap.db"
+import os
+
+if os.environ.get("VERCEL"):
+    DATABASE_URL = "sqlite:////tmp/mindmap.db"
+else:
+    DATABASE_URL = "sqlite:///./mindmap.db"
 
 engine = create_engine(
     DATABASE_URL,
